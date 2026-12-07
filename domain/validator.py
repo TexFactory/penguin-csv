@@ -1,10 +1,10 @@
-from domain.entities import Penguin
+
 from domain.exceptions import ValidationError
 class PenguinValidator:
     VALID_SPECIES = {"Chinstrap", "Adelie", "Gentoo"}
     VALID_ISLANDS = {"Biscoe", "Dream", "Torgersen"}
     VALID_SEXES = {"MALE", "FEMALE"}
-    def validate(self, penguin : Penguin):
+    def validate(self, penguin):
         errors=[]
         species = penguin.get_species()
         if not isinstance(species, str) or not species.strip():

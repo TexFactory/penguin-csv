@@ -47,7 +47,7 @@ class PengiunRepo:
                     if not line:
                         continue
                     species, flipper, culmen_len, culmen_dep, mass, island, sex = line.split(",")
-                    p=Penguin(species,flipper,culmen_len,culmen_dep,mass,island,sex)
+                    p=Penguin(str(species),float(flipper),float(culmen_len),float(culmen_dep),float(mass),str(island),str(sex))
                     penguins.append(p)
                 return penguins
         except (IOError,ValueError) as err:
@@ -84,8 +84,11 @@ class PengiunRepo:
                     values=[lines[idx].strip() for idx in col_indices]
                     if any(v == "" or v.upper() == "NA" for v in values):
                         continue
+                    sex = values[6].upper()
+                    if sex not in {"MALE", "FEMALE"}:
+                        continue
                     p=Penguin(
-                        values[0],
+                        values[0].split(" ")[0],
                         float(values[1]),
                         float(values[2]),
                         float(values[3]),

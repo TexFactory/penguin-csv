@@ -26,7 +26,7 @@ class PenguinController:
         return self.__file_repo.get_available_files()
 
     def load_from_file(self,filename):
-        penguins=self.__repo.save_from_file(filename)
+        penguins=self.__repo.load_from_file(filename)
         for p in penguins:
             self.__validator.validate(p)
         self.__repo.set_all(penguins)

@@ -7,7 +7,7 @@ from ui.console import Console
 def main():
     data_dir="data"
     repo=PengiunRepo(data_dir)
-    validator=PenguinValidator
+    validator=PenguinValidator()
 
     if os.path.isfile(os.path.join(data_dir, "penguins.csv")) and not os.path.isfile(
             os.path.join(data_dir, "penguins_data.csv")
